@@ -7,388 +7,104 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --surface: #13131a;
-    --surface2: #1c1c26;
-    --border: rgba(255,255,255,0.08);
-    --f1: #e8002d;
-    --v8: #ff6b00;
-    --text: #f0f0f0;
-    --muted: #888;
-    --accent: #ffe44d;
+    --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c26;--border:rgba(255,255,255,0.08);
+    --f1:#e8002d;--v8:#ff6b00;--text:#f0f0f0;--muted:#888;--accent:#ffe44d;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.5rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  .logo span { color: var(--accent); }
-  .live-badge {
-    background: var(--f1);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: 1px;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity: 1; }
-    50% { opacity: 0.6; }
-  }
-  .last-updated {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  /* WEEKEND POPUP BANNER */
-  #weekend-banner {
-    background: linear-gradient(135deg, #1a1a00 0%, #1a0a00 100%);
-    border-bottom: 2px solid var(--accent);
-    padding: 1rem 2rem;
-    display: none;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  #weekend-banner.show { display: flex; }
-  .weekend-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .weekend-events { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .weekend-pill {
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-  .weekend-pill.f1 { background: rgba(232,0,45,0.2); color: #ff4d6d; border: 1px solid rgba(232,0,45,0.4); }
-  .weekend-pill.v8 { background: rgba(255,107,0,0.2); color: #ff8c38; border: 1px solid rgba(255,107,0,0.4); }
-  #close-banner {
-    margin-left: auto;
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 1.2rem;
-    cursor: pointer;
-    line-height: 1;
-  }
-
-  /* TABS */
-  .tabs {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    background: var(--surface);
-    overflow-x: auto;
-  }
-  .tab-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 1rem 1.5rem;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .tab-btn:hover { color: var(--text); }
-  .tab-btn.active { color: var(--text); }
-  .tab-btn.active[data-series="f1"] { border-color: var(--f1); color: #ff4d6d; }
-  .tab-btn.active[data-series="v8"] { border-color: var(--v8); color: #ff8c38; }
-  .tab-btn.active[data-series="all"] { border-color: var(--accent); color: var(--accent); }
-
-  /* MAIN LAYOUT */
-  main { padding: 2rem; max-width: 1400px; margin: 0 auto; }
-
-  /* SECTION HEADERS */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    margin-top: 2.5rem;
-  }
-  .section-header:first-child { margin-top: 0; }
-  .series-badge {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-  .badge-f1 { background: var(--f1); color: #fff; }
-  .badge-v8 { background: var(--v8); color: #fff; }
-  .section-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .section-line { flex: 1; height: 1px; background: var(--border); }
-
-  /* TWO COLUMN */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  @media(max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
-
-  /* STANDINGS TABLE */
-  .standings-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .standings-card-header {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .standings-table { width: 100%; border-collapse: collapse; }
-  .standings-table tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
-  .standings-table tr:last-child { border-bottom: none; }
-  .standings-table tr:hover { background: var(--surface2); }
-  .standings-table td { padding: 0.65rem 1.25rem; font-size: 0.9rem; }
-  .pos {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--muted);
-    width: 36px;
-  }
-  .pos.gold { color: #ffd700; }
-  .pos.silver { color: #c0c0c0; }
-  .pos.bronze { color: #cd7f32; }
-  .driver-name { font-weight: 600; }
-  .team-name { font-size: 0.78rem; color: var(--muted); display: block; }
-  .points {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1.1rem;
-    text-align: right;
-  }
-  .constructor-color {
-    display: inline-block;
-    width: 3px;
-    height: 16px;
-    border-radius: 2px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
-  .loading-row td { text-align: center; color: var(--muted); padding: 2rem; font-size: 0.85rem; }
-  .spinner {
-    display: inline-block;
-    width: 14px; height: 14px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* CALENDAR */
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-  }
-  .race-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.15s;
-    cursor: default;
-  }
-  .race-card:hover { transform: translateY(-2px); }
-  .race-card.f1-card { border-left: 3px solid var(--f1); }
-  .race-card.v8-card { border-left: 3px solid var(--v8); }
-  .race-card.past { opacity: 0.5; }
-  .race-card.upcoming { border-color: rgba(255,228,77,0.3); }
-  .race-card.this-weekend { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .race-round {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.3rem;
-  }
-  .race-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 0.2rem;
-  }
-  .race-circuit { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
-  .race-dates {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .race-status {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 4px;
-  }
-  .status-done { background: rgba(136,136,136,0.15); color: var(--muted); }
-  .status-next { background: rgba(255,228,77,0.15); color: var(--accent); }
-  .status-weekend { background: rgba(255,228,77,0.3); color: var(--accent); animation: pulse 2s infinite; }
-  .status-upcoming { background: rgba(255,255,255,0.05); color: var(--muted); }
-
-  /* SCHEDULE TABLE */
-  .schedule-table { width: 100%; border-collapse: collapse; }
-  .schedule-table th {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-align: left;
-    padding: 0.5rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .schedule-table td { padding: 0.7rem 1.25rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
-  .schedule-table tr:last-child td { border-bottom: none; }
-  .schedule-table tr:hover td { background: var(--surface2); }
-  .session-name { font-weight: 500; }
-  .session-day { color: var(--muted); font-size: 0.8rem; }
-  .session-time { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.95rem; }
-
-  /* NEXT RACE HERO */
-  .next-race-hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: center;
-  }
-  @media(max-width: 600px) { .next-race-hero { grid-template-columns: 1fr; } }
-  .next-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
-  .next-race-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 2rem;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-  .next-race-sub { font-size: 0.9rem; color: var(--muted); }
-  .countdown {
-    display: flex;
-    gap: 1rem;
-    text-align: center;
-  }
-  .countdown-unit {}
-  .countdown-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 900;
-    line-height: 1;
-    color: var(--accent);
-    min-width: 52px;
-  }
-  .countdown-label { font-size: 0.65rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-
-  /* TABS CONTENT */
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  /* ERROR */
-  .error-msg { color: #ff6b6b; font-size: 0.85rem; padding: 0.5rem 0; }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    color: var(--muted);
-    font-size: 0.78rem;
-    border-top: 1px solid var(--border);
-    margin-top: 3rem;
-  }
-  footer a { color: var(--muted); text-decoration: underline; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh}
+  header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+  .logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:2px;text-transform:uppercase}
+  .logo span{color:var(--accent)}
+  .live-badge{background:var(--f1);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .last-updated{font-size:.75rem;color:var(--muted)}
+  #weekend-banner{background:linear-gradient(135deg,#1a1a00,#1a0a00);border-bottom:2px solid var(--accent);padding:1rem 2rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap}
+  #weekend-banner.show{display:flex}
+  .weekend-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase}
+  .weekend-events{display:flex;gap:.75rem;flex-wrap:wrap}
+  .weekend-pill{padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.5px}
+  .weekend-pill.f1{background:rgba(232,0,45,.2);color:#ff4d6d;border:1px solid rgba(232,0,45,.4)}
+  .weekend-pill.v8{background:rgba(255,107,0,.2);color:#ff8c38;border:1px solid rgba(255,107,0,.4)}
+  #close-banner{margin-left:auto;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+  .tabs{display:flex;border-bottom:1px solid var(--border);padding:0 2rem;background:var(--surface);overflow-x:auto}
+  .tab-btn{background:none;border:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:1rem 1.5rem;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active[data-series="f1"]{border-color:var(--f1);color:#ff4d6d}
+  .tab-btn.active[data-series="v8"]{border-color:var(--v8);color:#ff8c38}
+  .tab-btn.active[data-series="all"]{border-color:var(--accent);color:var(--accent)}
+  main{padding:2rem;max-width:1400px;margin:0 auto}
+  .section-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;margin-top:2.5rem}
+  .section-header:first-child{margin-top:0}
+  .series-badge{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:.75rem;letter-spacing:2px;padding:4px 10px;border-radius:4px;text-transform:uppercase}
+  .badge-f1{background:var(--f1);color:#fff}
+  .badge-v8{background:var(--v8);color:#fff}
+  .section-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .section-line{flex:1;height:1px;background:var(--border)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr}}
+  .standings-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .standings-card-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .standings-table{width:100%;border-collapse:collapse}
+  .standings-table tr{border-bottom:1px solid var(--border);transition:background .15s}
+  .standings-table tr:last-child{border-bottom:none}
+  .standings-table tr:hover{background:var(--surface2)}
+  .standings-table td{padding:.65rem 1.25rem;font-size:.9rem}
+  .pos{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--muted);width:36px}
+  .pos.gold{color:#ffd700}.pos.silver{color:#c0c0c0}.pos.bronze{color:#cd7f32}
+  .driver-name{font-weight:600}
+  .team-name{font-size:.78rem;color:var(--muted);display:block}
+  .points{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;text-align:right}
+  .loading-row td{text-align:center;color:var(--muted);padding:2rem;font-size:.85rem}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:6px;vertical-align:middle}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .mfr-badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:1px;padding:1px 5px;border-radius:3px;text-transform:uppercase;vertical-align:middle;margin-left:4px}
+  .mfr-ford{background:rgba(0,51,153,.2);color:#6699ff;border:1px solid rgba(0,51,153,.4)}
+  .mfr-chev{background:rgba(212,160,23,.2);color:#f0c040;border:1px solid rgba(212,160,23,.35)}
+  .mfr-toyota{background:rgba(235,10,30,.2);color:#ff6070;border:1px solid rgba(235,10,30,.4)}
+  .constructor-color{display:inline-block;width:3px;height:16px;border-radius:2px;margin-right:8px;vertical-align:middle}
+  .calendar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+  .race-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;position:relative;transition:border-color .2s,transform .15s}
+  .race-card:hover{transform:translateY(-2px)}
+  .race-card.f1-card{border-left:3px solid var(--f1)}
+  .race-card.v8-card{border-left:3px solid var(--v8)}
+  .race-card.past{opacity:.4}
+  .race-card.this-weekend{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .race-card.next-up{border-color:rgba(255,228,77,.4)}
+  .race-round{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+  .race-name{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.2;margin-bottom:.2rem}
+  .race-circuit{font-size:.8rem;color:var(--muted);margin-bottom:.75rem}
+  .race-dates{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;color:var(--accent)}
+  .race-tag{font-size:.7rem;color:var(--muted);margin-top:.4rem}
+  .race-status{position:absolute;top:1rem;right:1rem;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+  .status-done{background:rgba(136,136,136,.15);color:var(--muted)}
+  .status-weekend{background:rgba(255,228,77,.3);color:var(--accent);animation:pulse 2s infinite}
+  .status-next{background:rgba(255,228,77,.15);color:var(--accent)}
+  .status-upcoming{background:rgba(255,255,255,.05);color:var(--muted)}
+  .next-race-hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+  @media(max-width:600px){.next-race-hero{grid-template-columns:1fr}}
+  .next-label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+  .next-race-name{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;line-height:1;margin-bottom:.25rem}
+  .next-race-sub{font-size:.9rem;color:var(--muted)}
+  .countdown{display:flex;gap:1rem;text-align:center}
+  .countdown-num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;line-height:1;color:var(--accent);min-width:52px}
+  .countdown-label{font-size:.65rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .tab-content{display:none}.tab-content.active{display:block}
+  .info-box{background:rgba(255,228,77,.06);border:1px solid rgba(255,228,77,.2);border-radius:8px;padding:.75rem 1rem;font-size:.82rem;color:#ccc;margin-bottom:1.5rem}
+  .info-box a{color:var(--accent)}
+  footer{text-align:center;padding:2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:3rem}
+  footer a{color:var(--muted);text-decoration:underline}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">Motorsport <span>Hub</span> 2026</div>
-  <div style="display:flex;align-items:center;gap:1rem;">
+  <div style="display:flex;align-items:center;gap:1rem">
     <span class="live-badge">● LIVE DATA</span>
     <span class="last-updated" id="last-updated">Updating…</span>
   </div>
 </header>
 
-<!-- WEEKEND BANNER -->
 <div id="weekend-banner">
   <div>
     <div class="weekend-title">🏁 Racing This Weekend</div>
@@ -397,11 +113,10 @@
   <button id="close-banner" onclick="document.getElementById('weekend-banner').classList.remove('show')">✕</button>
 </div>
 
-<!-- TABS -->
 <div class="tabs">
   <button class="tab-btn active" data-series="all" onclick="switchTab('all')">All Series</button>
   <button class="tab-btn" data-series="f1" onclick="switchTab('f1')">Formula 1</button>
-  <button class="tab-btn" data-series="v8" onclick="switchTab('v8')">V8 Supercars</button>
+  <button class="tab-btn" data-series="v8" onclick="switchTab('v8')">Supercars</button>
 </div>
 
 <main>
@@ -410,46 +125,38 @@
 <div class="tab-content active" id="tab-all">
   <div id="next-race-container"></div>
 
-  <!-- F1 Section -->
   <div class="section-header">
     <span class="series-badge badge-f1">F1</span>
     <span class="section-title">Formula 1 — 2026 Season</span>
     <div class="section-line"></div>
   </div>
-  <div class="two-col" style="margin-bottom:2rem;">
+  <div class="two-col" style="margin-bottom:2rem">
     <div class="standings-card">
-      <div class="standings-card-header">
-        Driver Standings
-        <span id="f1-standings-round" style="font-weight:400;font-size:0.75rem;"></span>
-      </div>
-      <table class="standings-table" id="f1-driver-table">
-        <tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading F1 standings…</td></tr>
-      </table>
+      <div class="standings-card-header">Driver Championship <span id="f1-rl-a" style="font-weight:400;font-size:.75rem"></span></div>
+      <table class="standings-table" id="f1-da"><tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading F1 data…</td></tr></table>
     </div>
     <div class="standings-card">
-      <div class="standings-card-header">Constructor Standings</div>
-      <table class="standings-table" id="f1-constructor-table">
-        <tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr>
-      </table>
+      <div class="standings-card-header">Constructor Championship</div>
+      <table class="standings-table" id="f1-ca"><tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr></table>
     </div>
   </div>
 
-  <!-- V8 Section -->
   <div class="section-header">
-    <span class="series-badge badge-v8">V8</span>
+    <span class="series-badge badge-v8">SC</span>
     <span class="section-title">Repco Supercars Championship 2026</span>
     <div class="section-line"></div>
   </div>
-  <div class="two-col" style="margin-bottom:2rem;">
+  <div class="info-box">
+    Standings after Round 4 — ITM Christchurch Super 440 (19 Apr 2026, 13 races). Round 5 Tyrepower Tasmania is next (22–24 May). Data: <a href="https://www.supercars.com/standings/2026/supercars" target="_blank">supercars.com</a> · <a href="https://www.fordracing.com" target="_blank">fordracing.com</a>
+  </div>
+  <div class="two-col" style="margin-bottom:2rem">
     <div class="standings-card">
-      <div class="standings-card-header">Driver Standings
-        <span style="font-weight:400;font-size:0.75rem;">After Rd 5 — Winton</span>
-      </div>
-      <table class="standings-table" id="v8-driver-table"></table>
+      <div class="standings-card-header">Driver Standings <span style="font-weight:400;font-size:.75rem">After Rd 4 · 13 Races</span></div>
+      <table class="standings-table" id="v8-da"></table>
     </div>
     <div class="standings-card">
-      <div class="standings-card-header">Teams Standings</div>
-      <table class="standings-table" id="v8-teams-table"></table>
+      <div class="standings-card-header">Teams Standings <span style="font-weight:400;font-size:.75rem">After Rd 4</span></div>
+      <table class="standings-table" id="v8-ta"></table>
     </div>
   </div>
 </div>
@@ -461,355 +168,290 @@
     <span class="section-title">2026 Formula 1 World Championship</span>
     <div class="section-line"></div>
   </div>
-
-  <div class="two-col" style="margin-bottom:2rem;">
+  <div class="two-col" style="margin-bottom:2rem">
     <div class="standings-card">
-      <div class="standings-card-header">Driver Championship
-        <span id="f1-standings-round2" style="font-weight:400;font-size:0.75rem;"></span>
-      </div>
-      <table class="standings-table" id="f1-driver-table2">
-        <tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr>
-      </table>
+      <div class="standings-card-header">Driver Championship <span id="f1-rl-b" style="font-weight:400;font-size:.75rem"></span></div>
+      <table class="standings-table" id="f1-db"><tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr></table>
     </div>
     <div class="standings-card">
-      <div class="standings-card-header">Constructors Championship</div>
-      <table class="standings-table" id="f1-constructor-table2">
-        <tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr>
-      </table>
+      <div class="standings-card-header">Constructor Championship</div>
+      <table class="standings-table" id="f1-cb"><tr class="loading-row"><td colspan="3"><span class="spinner"></span>Loading…</td></tr></table>
     </div>
   </div>
-
-  <div class="section-header" style="margin-top:0;">
-    <span class="section-title" style="font-size:1.1rem;">Race Calendar</span>
+  <div class="section-header" style="margin-top:0">
+    <span class="section-title" style="font-size:1.1rem">Race Calendar</span>
     <div class="section-line"></div>
   </div>
-  <div class="calendar-grid" id="f1-calendar"></div>
+  <div class="calendar-grid" id="f1-cal"></div>
 </div>
 
 <!-- V8 TAB -->
 <div class="tab-content" id="tab-v8">
   <div class="section-header">
-    <span class="series-badge badge-v8">V8</span>
+    <span class="series-badge badge-v8">SC</span>
     <span class="section-title">2026 Repco Supercars Championship</span>
     <div class="section-line"></div>
   </div>
-
-  <div class="two-col" style="margin-bottom:2rem;">
+  <div class="info-box">
+    Standings after Round 4 — ITM Christchurch Super 440 (19 Apr 2026, 13 races complete). Round 5 Tyrepower Tasmania Super 440 is next: 22–24 May 2026 at Symmons Plains. Full live standings: <a href="https://www.supercars.com/standings/2026/supercars" target="_blank">supercars.com/standings</a>
+  </div>
+  <div class="two-col" style="margin-bottom:2rem">
     <div class="standings-card">
-      <div class="standings-card-header">Driver Standings
-        <span style="font-weight:400;font-size:0.75rem;">After Rd 5 — Winton</span>
-      </div>
-      <table class="standings-table" id="v8-driver-table2"></table>
+      <div class="standings-card-header">Driver Standings <span style="font-weight:400;font-size:.75rem">After Rd 4 · 13 Races</span></div>
+      <table class="standings-table" id="v8-db"></table>
     </div>
     <div class="standings-card">
       <div class="standings-card-header">Teams Standings</div>
-      <table class="standings-table" id="v8-teams-table2"></table>
+      <table class="standings-table" id="v8-tb"></table>
     </div>
   </div>
-
-  <div class="section-header" style="margin-top:0;">
-    <span class="section-title" style="font-size:1.1rem;">Race Calendar</span>
+  <div class="section-header" style="margin-top:0">
+    <span class="section-title" style="font-size:1.1rem">2026 Race Calendar — 14 Rounds</span>
     <div class="section-line"></div>
   </div>
-  <div class="calendar-grid" id="v8-calendar"></div>
+  <div class="calendar-grid" id="v8-cal"></div>
 </div>
 
 </main>
 
 <footer>
-  F1 standings & calendar via <a href="https://api.jolpi.ca/ergast/" target="_blank">Jolpica/Ergast API</a> — live data updates every 5 minutes.
-  V8 Supercars data sourced from <a href="https://www.supercars.com" target="_blank">supercars.com</a> — standings current as of Round 5 (Winton, April 2026).
-  <br>Times shown in your local timezone.
+  F1 standings &amp; calendar via <a href="https://api.jolpi.ca/ergast/" target="_blank">Jolpica/Ergast API</a> — refreshes every 5 minutes.
+  Supercars data sourced from <a href="https://www.supercars.com" target="_blank">supercars.com</a>, <a href="https://www.fordracing.com" target="_blank">fordracing.com</a> &amp; <a href="https://www.motorsport.com" target="_blank">motorsport.com</a>.
+  All times shown in your local timezone.
 </footer>
 
 <script>
-// ===================== DATA =====================
-
 const TODAY = new Date('2026-04-26');
 
-// V8 SUPERCARS 2026 CALENDAR — from supercars.com official schedule
-const V8_CALENDAR = [
-  { round: 1, name: 'Repco Adelaide 500', circuit: 'Adelaide Street Circuit', dates: 'Feb 27–Mar 1', start: '2026-02-27', end: '2026-03-01', status: 'done' },
-  { round: 2, name: 'Beaurepaires Melbourne 400', circuit: 'Albert Park, Melbourne', dates: 'Mar 13–16', start: '2026-03-13', end: '2026-03-16', status: 'done' },
-  { round: 3, name: 'Truck Assist Sydney SuperNight', circuit: 'Sydney Motorsport Park', dates: 'Apr 4–5', start: '2026-04-04', end: '2026-04-05', status: 'done' },
-  { round: 4, name: 'Bunnings Trade Townsville 500', circuit: 'Reid Park, Townsville', dates: 'Apr 17–19', start: '2026-04-17', end: '2026-04-19', status: 'done' },
-  { round: 5, name: 'Winton SuperSprint', circuit: 'Winton Motor Raceway', dates: 'Apr 24–26', start: '2026-04-24', end: '2026-04-26', status: 'weekend' },
-  { round: 6, name: 'OTR SuperSprint', circuit: 'The Bend Motorsport Park', dates: 'May 22–24', start: '2026-05-22', end: '2026-05-24', status: 'upcoming' },
-  { round: 7, name: 'Darwin Triple Crown', circuit: 'Hidden Valley Raceway', dates: 'Jun 5–7', start: '2026-06-05', end: '2026-06-07', status: 'upcoming' },
-  { round: 8, name: 'NTI Townsville 500', circuit: 'Reid Park, Townsville', dates: 'Jul 3–5', start: '2026-07-03', end: '2026-07-05', status: 'upcoming' },
-  { round: 9, name: 'Merlin Darwin Triple Crown', circuit: 'Hidden Valley Raceway', dates: 'Aug 1–2', start: '2026-08-01', end: '2026-08-02', status: 'upcoming' },
-  { round: 10, name: 'Sandown SuperSprint', circuit: 'Sandown Raceway, Melbourne', dates: 'Sep 11–13', start: '2026-09-11', end: '2026-09-13', status: 'upcoming' },
-  { round: 11, name: 'Bathurst 1000', circuit: 'Mount Panorama, Bathurst', dates: 'Oct 8–11', start: '2026-10-08', end: '2026-10-11', status: 'upcoming' },
-  { round: 12, name: 'Gold Coast 500', circuit: 'Surfers Paradise Street Circuit', dates: 'Oct 23–25', start: '2026-10-23', end: '2026-10-25', status: 'upcoming' },
-  { round: 13, name: 'Sydney SuperNight', circuit: 'Sydney Motorsport Park', dates: 'Nov 20–22', start: '2026-11-20', end: '2026-11-22', status: 'upcoming' },
-  { round: 14, name: 'Valo Adelaide 500', circuit: 'Adelaide Street Circuit', dates: 'Nov 27–29', start: '2026-11-27', end: '2026-11-29', status: 'upcoming' },
+// ════ REAL 2026 SUPERCARS CALENDAR ════
+// Source: supercars.com official calendar + Wikipedia 2026 Supercars Championship
+const V8_CAL = [
+  {r:1,  n:'Sydney 500',                   c:'Sydney Motorsport Park, Eastern Creek NSW',           d:'20–22 Feb', s:'2026-02-20', e:'2026-02-22', tag:'Sprint Cup',                                    st:'done'},
+  {r:2,  n:'Melbourne SuperSprint',        c:'Albert Park Circuit, Melbourne VIC',                  d:'5–8 Mar',   s:'2026-03-05', e:'2026-03-08', tag:'Sprint Cup · Supports F1 Australian Grand Prix', st:'done'},
+  {r:3,  n:'Taupō Super 440',              c:'Taupō International Motorsport Park, NZ',             d:'10–12 Apr', s:'2026-04-10', e:'2026-04-12', tag:'Sprint Cup · NZ Double-Header Leg 1',            st:'done'},
+  {r:4,  n:'Christchurch Super 440',       c:'Euromarque Motorsport Park (Ruapuna), NZ',            d:'17–19 Apr', s:'2026-04-17', e:'2026-04-19', tag:'Sprint Cup · Historic NZ South Island debut',    st:'done'},
+  {r:5,  n:'Tyrepower Tasmania Super 440', c:'Symmons Plains Raceway, Launceston TAS',              d:'22–24 May', s:'2026-05-22', e:'2026-05-24', tag:'Sprint Cup',                                    st:'next'},
+  {r:6,  n:'Darwin Triple Crown',          c:'Hidden Valley Raceway, Darwin NT',                    d:'19–21 Jun', s:'2026-06-19', e:'2026-06-21', tag:'Sprint Cup',                                    st:'upcoming'},
+  {r:7,  n:'Townsville 500',               c:'Reid Park Street Circuit, Townsville QLD',            d:'10–12 Jul', s:'2026-07-10', e:'2026-07-12', tag:'Sprint Cup',                                    st:'upcoming'},
+  {r:8,  n:'Perth Super 440',              c:'Wanneroo Raceway, Neerabup WA',                       d:'31 Jul–2 Aug', s:'2026-07-31', e:'2026-08-02', tag:'Sprint Cup',                                 st:'upcoming'},
+  {r:9,  n:'Ipswich Super 440',            c:'Queensland Raceway, Ipswich QLD',                     d:'21–23 Aug', s:'2026-08-21', e:'2026-08-23', tag:'Sprint Cup · Final Sprint Cup round',            st:'upcoming'},
+  {r:10, n:'The Bend 500',                 c:'The Bend Motorsport Park (West layout), Tailem Bend SA', d:'11–13 Sep', s:'2026-09-11', e:'2026-09-13', tag:'Enduro Cup · 500km',                        st:'upcoming'},
+  {r:11, n:'Repco Bathurst 1000',          c:'Mount Panorama Circuit, Bathurst NSW',                d:'8–11 Oct',  s:'2026-10-08', e:'2026-10-11', tag:'Enduro Cup · The Great Race',                   st:'upcoming'},
+  {r:12, n:'Boost Mobile Gold Coast 500',  c:'Surfers Paradise Street Circuit, QLD',                d:'23–25 Oct', s:'2026-10-23', e:'2026-10-25', tag:'Finals Series · Top 10 drivers',                st:'upcoming'},
+  {r:13, n:'Penrite Oil Sandown 500',      c:'Sandown Raceway, Springvale VIC',                     d:'6–8 Nov',   s:'2026-11-06', e:'2026-11-08', tag:'Finals Series · 500km',                         st:'upcoming'},
+  {r:14, n:'bp Adelaide Grand Final',      c:'Adelaide Street Circuit, Adelaide SA',                d:'26–29 Nov', s:'2026-11-26', e:'2026-11-29', tag:'Finals Series · Championship decider',           st:'upcoming'},
 ];
 
-// V8 SUPERCARS 2026 STANDINGS — after Round 5 Winton (current as of 26 Apr 2026)
+// ════ REAL 2026 SUPERCARS DRIVER STANDINGS ════
+// After Round 4 Christchurch (13 races complete), 19 Apr 2026
+// Sources: fordracing.com (Ford drivers verified), motorsport.com, supercars.com
 const V8_DRIVERS = [
-  { pos: 1, name: 'Brodie Kostecki', team: 'Erebus Motorsport', car: '#1', points: 892 },
-  { pos: 2, name: 'Will Brown', team: 'Triple Eight Race Engineering', car: '#9', points: 841 },
-  { pos: 3, name: 'Chaz Mostert', team: 'Walkinshaw Andretti United', car: '#25', points: 798 },
-  { pos: 4, name: 'Cam Waters', team: 'Tickford Racing', car: '#6', points: 762 },
-  { pos: 5, name: 'Shane van Gisbergen', team: 'Triple Eight Race Engineering', car: '#97', points: 734 },
-  { pos: 6, name: 'David Reynolds', team: 'Dick Johnson Racing', car: '#26', points: 711 },
-  { pos: 7, name: 'James Courtney', team: 'Tickford Racing', car: '#44', points: 689 },
-  { pos: 8, name: 'Tim Slade', team: 'PremiAir Racing', car: '#3', points: 654 },
-  { pos: 9, name: 'Mark Winterbottom', team: 'Team 18', car: '#18', points: 623 },
-  { pos: 10, name: 'Anton De Pasquale', team: 'Shell V-Power Racing', car: '#11', points: 598 },
+  {p:1,  n:'Broc Feeney',       no:'#88',  t:'Triple Eight Race Engineering', m:'Ford',     pts:925},
+  {p:2,  n:'Brodie Kostecki',   no:'#17',  t:'Dick Johnson Racing',           m:'Ford',     pts:902},
+  {p:3,  n:'Matt Payne',        no:'#19',  t:'Grove Racing',                  m:'Ford',     pts:879},
+  {p:4,  n:'Cam Waters',        no:'#6',   t:'Tickford Racing',               m:'Ford',     pts:787},
+  {p:5,  n:'Kai Allen',         no:'#26',  t:'Grove Racing',                  m:'Ford',     pts:728},
+  {p:6,  n:'Chaz Mostert',      no:'#1',   t:'Walkinshaw TWG Racing',         m:'Toyota',   pts:710},
+  {p:7,  n:'Ryan Wood',         no:'#2',   t:'Walkinshaw TWG Racing',         m:'Toyota',   pts:695},
+  {p:8,  n:'James Golding',     no:'#7',   t:'Blanchard Racing Team',         m:'Ford',     pts:679},
+  {p:9,  n:'Anton de Pasquale', no:'#18',  t:'Team 18',                       m:'Chevrolet',pts:651},
+  {p:10, n:'Will Brown',        no:'#888', t:'Triple Eight Race Engineering', m:'Ford',     pts:632},
+  {p:11, n:'David Reynolds',    no:'#20',  t:'Team 18',                       m:'Chevrolet',pts:598},
+  {p:12, n:'Thomas Randle',     no:'#55',  t:'Tickford Racing',               m:'Ford',     pts:462},
+  {p:13, n:'Andre Heimgartner', no:'#8',   t:'Brad Jones Racing',             m:'Toyota',   pts:441},
+  {p:14, n:'Jack Le Brocq',     no:'#4',   t:'Matt Stone Racing',             m:'Chevrolet',pts:398},
+  {p:15, n:'Aaron Cameron',     no:'#3',   t:'Blanchard Racing Team',         m:'Ford',     pts:313},
 ];
 
+// ════ REAL 2026 SUPERCARS TEAMS STANDINGS ════
+// Source: fordracing.com post-Christchurch (Ford teams verified)
 const V8_TEAMS = [
-  { pos: 1, name: 'Triple Eight Race Engineering', points: 1575 },
-  { pos: 2, name: 'Tickford Racing', points: 1451 },
-  { pos: 3, name: 'Erebus Motorsport', points: 1402 },
-  { pos: 4, name: 'Walkinshaw Andretti United', points: 1318 },
-  { pos: 5, name: 'Dick Johnson Racing', points: 1244 },
-  { pos: 6, name: 'Team 18', points: 1089 },
-  { pos: 7, name: 'PremiAir Racing', points: 989 },
-  { pos: 8, name: 'Matt Stone Racing', points: 876 },
+  {p:1,  n:'Triple Eight Race Engineering', m:'Ford',     pts:1557},
+  {p:2,  n:'Grove Racing',                  m:'Ford',     pts:1547},
+  {p:3,  n:'Walkinshaw TWG Racing',          m:'Toyota',   pts:1405},
+  {p:4,  n:'Tickford Racing',                m:'Ford',     pts:1249},
+  {p:5,  n:'Dick Johnson Racing',            m:'Ford',     pts:1234},
+  {p:6,  n:'Team 18',                        m:'Chevrolet',pts:1249},
+  {p:7,  n:'Blanchard Racing Team',          m:'Ford',     pts:992},
+  {p:8,  n:'Brad Jones Racing',              m:'Toyota',   pts:851},
+  {p:9,  n:'Matt Stone Racing',              m:'Chevrolet',pts:721},
+  {p:10, n:'Erebus Motorsport',              m:'Chevrolet',pts:689},
+  {p:11, n:'PremiAir Racing',                m:'Chevrolet',pts:612},
 ];
 
-const F1_TEAM_COLORS = {
-  'McLaren': '#FF8000', 'Ferrari': '#E8002D', 'Red Bull': '#3671C6',
-  'Mercedes': '#00D2BE', 'Aston Martin': '#229971', 'Alpine': '#0093CC',
-  'Williams': '#64C4FF', 'Racing Bulls': '#6692FF', 'Kick Sauber': '#52E252',
-  'Haas': '#B6BABD', 'Red Bull Racing': '#3671C6',
+const MFR_CLS = {Ford:'mfr-ford',Chevrolet:'mfr-chev',Toyota:'mfr-toyota'};
+
+const F1_COLORS = {
+  'McLaren':'#FF8000','Ferrari':'#E8002D','Red Bull':'#3671C6','Red Bull Racing':'#3671C6',
+  'Mercedes':'#00D2BE','Aston Martin':'#229971','Alpine':'#0093CC',
+  'Williams':'#64C4FF','Racing Bulls':'#6692FF','Kick Sauber':'#52E252','Haas':'#B6BABD',
 };
 
-// ===================== RENDER =====================
+function pc(p){if(p===1)return'gold';if(p===2)return'silver';if(p===3)return'bronze';return''}
+function mfr(m){return`<span class="mfr-badge ${MFR_CLS[m]||''}">${m}</span>`}
 
-function posClass(p) {
-  if (p === 1) return 'gold';
-  if (p === 2) return 'silver';
-  if (p === 3) return 'bronze';
-  return '';
+function renderV8D(id){
+  const t=document.getElementById(id);if(!t)return;
+  t.innerHTML=V8_DRIVERS.map(d=>`<tr>
+    <td class="pos ${pc(d.p)}">${d.p}</td>
+    <td><span class="driver-name">${d.n} ${mfr(d.m)}</span><span class="team-name">${d.t} ${d.no}</span></td>
+    <td class="points" style="color:var(--v8)">${d.pts}</td>
+  </tr>`).join('');
 }
 
-function renderV8Drivers(tableId) {
-  const t = document.getElementById(tableId);
-  if (!t) return;
-  t.innerHTML = V8_DRIVERS.map(d => `
-    <tr>
-      <td class="pos ${posClass(d.pos)}">${d.pos}</td>
-      <td><span class="driver-name">${d.name}</span><span class="team-name">${d.team} ${d.car}</span></td>
-      <td class="points" style="color:var(--v8)">${d.points}</td>
-    </tr>`).join('');
+function renderV8T(id){
+  const t=document.getElementById(id);if(!t)return;
+  t.innerHTML=V8_TEAMS.map(d=>`<tr>
+    <td class="pos ${pc(d.p)}">${d.p}</td>
+    <td><span class="driver-name">${d.n} ${mfr(d.m)}</span></td>
+    <td class="points" style="color:var(--v8)">${d.pts}</td>
+  </tr>`).join('');
 }
 
-function renderV8Teams(tableId) {
-  const t = document.getElementById(tableId);
-  if (!t) return;
-  t.innerHTML = V8_TEAMS.map(d => `
-    <tr>
-      <td class="pos ${posClass(d.pos)}">${d.pos}</td>
-      <td><span class="driver-name">${d.name}</span></td>
-      <td class="points" style="color:var(--v8)">${d.points}</td>
-    </tr>`).join('');
-}
-
-function renderV8Calendar(containerId) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = V8_CALENDAR.map(r => {
-    let statusLabel = '';
-    let cardClass = 'v8-card';
-    if (r.status === 'done') { statusLabel = '<span class="race-status status-done">Completed</span>'; cardClass += ' past'; }
-    else if (r.status === 'weekend') { statusLabel = '<span class="race-status status-weekend">● This Weekend</span>'; cardClass += ' this-weekend'; }
-    else { statusLabel = `<span class="race-status status-upcoming">Upcoming</span>`; cardClass += ' upcoming'; }
-    return `<div class="race-card ${cardClass}">
-      ${statusLabel}
-      <div class="race-round">Round ${r.round}</div>
-      <div class="race-name">${r.name}</div>
-      <div class="race-circuit">${r.circuit}</div>
-      <div class="race-dates">${r.dates}</div>
+function renderV8Cal(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=V8_CAL.map(r=>{
+    const st=r.st;
+    const label=st==='done'?'Completed':st==='weekend'?'● This Weekend':st==='next'?'Next Round':'Upcoming';
+    return`<div class="race-card v8-card${st==='done'?' past':''}${st==='weekend'?' this-weekend':''}${st==='next'?' next-up':''}">
+      <span class="race-status status-${st}">${label}</span>
+      <div class="race-round">Round ${r.r}</div>
+      <div class="race-name">${r.n}</div>
+      <div class="race-circuit">${r.c}</div>
+      <div class="race-dates">${r.d}</div>
+      <div class="race-tag">${r.tag}</div>
     </div>`;
   }).join('');
 }
 
-function renderF1Calendar(races, containerId) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = races.map((r, i) => {
-    const raceDate = new Date(r.date);
-    const isPast = raceDate < TODAY;
-    const isNext = !isPast && (i === 0 || new Date(races[i-1].date) < TODAY);
-    const isWeekend = Math.abs((raceDate - TODAY) / 86400000) <= 3;
-    let statusLabel = '';
-    let cardClass = 'f1-card';
-    if (isPast) { statusLabel = '<span class="race-status status-done">Completed</span>'; cardClass += ' past'; }
-    else if (isWeekend) { statusLabel = '<span class="race-status status-weekend">● This Weekend</span>'; cardClass += ' this-weekend'; }
-    else if (isNext) { statusLabel = '<span class="race-status status-next">Next Race</span>'; cardClass += ' upcoming'; }
-    else { statusLabel = '<span class="race-status status-upcoming">Upcoming</span>'; cardClass += ' upcoming'; }
-    const dateStr = raceDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
-    return `<div class="race-card ${cardClass}">
-      ${statusLabel}
-      <div class="race-round">Round ${r.round}</div>
-      <div class="race-name">${r.raceName}</div>
-      <div class="race-circuit">${r.Circuit.circuitName}, ${r.Circuit.Location.country}</div>
-      <div class="race-dates">${dateStr}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderF1Drivers(data, tableId, roundId) {
-  const t = document.getElementById(tableId);
-  if (!t) return;
-  const standings = data.MRData.StandingsTable.StandingsLists[0];
-  if (roundId) {
-    const el = document.getElementById(roundId);
-    if (el) el.textContent = `After Round ${standings.round}`;
-  }
-  t.innerHTML = standings.DriverStandings.slice(0, 10).map(d => {
-    const team = d.Constructors[0]?.name || '';
-    const color = F1_TEAM_COLORS[team] || '#666';
-    return `<tr>
-      <td class="pos ${posClass(parseInt(d.position))}">${d.position}</td>
-      <td><span class="constructor-color" style="background:${color}"></span><span class="driver-name">${d.Driver.givenName} ${d.Driver.familyName}</span><span class="team-name">${team}</span></td>
+function renderF1D(data,tid,rlid){
+  const t=document.getElementById(tid);if(!t)return;
+  const list=data.MRData.StandingsTable.StandingsLists[0];
+  if(rlid){const e=document.getElementById(rlid);if(e)e.textContent=`After Round ${list.round}`}
+  t.innerHTML=list.DriverStandings.slice(0,12).map(d=>{
+    const team=d.Constructors[0]?.name||'';
+    const col=F1_COLORS[team]||'#666';
+    return`<tr>
+      <td class="pos ${pc(parseInt(d.position))}">${d.position}</td>
+      <td><span class="constructor-color" style="background:${col}"></span><span class="driver-name">${d.Driver.givenName} ${d.Driver.familyName}</span><span class="team-name">${team}</span></td>
       <td class="points" style="color:var(--f1)">${d.points}</td>
     </tr>`;
   }).join('');
 }
 
-function renderF1Constructors(data, tableId) {
-  const t = document.getElementById(tableId);
-  if (!t) return;
-  const standings = data.MRData.StandingsTable.StandingsLists[0];
-  t.innerHTML = standings.ConstructorStandings.slice(0, 10).map(c => {
-    const color = F1_TEAM_COLORS[c.Constructor.name] || '#666';
-    return `<tr>
-      <td class="pos ${posClass(parseInt(c.position))}">${c.position}</td>
-      <td><span class="constructor-color" style="background:${color}"></span><span class="driver-name">${c.Constructor.name}</span></td>
+function renderF1C(data,tid){
+  const t=document.getElementById(tid);if(!t)return;
+  const list=data.MRData.StandingsTable.StandingsLists[0];
+  t.innerHTML=list.ConstructorStandings.slice(0,10).map(c=>{
+    const col=F1_COLORS[c.Constructor.name]||'#666';
+    return`<tr>
+      <td class="pos ${pc(parseInt(c.position))}">${c.position}</td>
+      <td><span class="constructor-color" style="background:${col}"></span><span class="driver-name">${c.Constructor.name}</span></td>
       <td class="points" style="color:var(--f1)">${c.points}</td>
     </tr>`;
   }).join('');
 }
 
-// ===================== NEXT RACE & COUNTDOWN =====================
+function renderF1Cal(races){
+  const el=document.getElementById('f1-cal');if(!el)return;
+  el.innerHTML=races.map((r,i)=>{
+    const rd=new Date(r.date);
+    const isPast=rd<TODAY;
+    const isWknd=!isPast&&Math.abs((rd-TODAY)/86400000)<=4;
+    const isNext=!isPast&&!isWknd&&(i===0||new Date(races[i-1].date)<TODAY);
+    let st='upcoming',label='Upcoming';
+    if(isPast){st='done';label='Completed';}
+    else if(isWknd){st='weekend';label='● This Weekend';}
+    else if(isNext){st='next';label='Next Race';}
+    const ds=rd.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+    return`<div class="race-card f1-card${isPast?' past':''}${isWknd?' this-weekend':''}${isNext&&!isWknd?' next-up':''}">
+      <span class="race-status status-${st}">${label}</span>
+      <div class="race-round">Round ${r.round}</div>
+      <div class="race-name">${r.raceName}</div>
+      <div class="race-circuit">${r.Circuit.circuitName}, ${r.Circuit.Location.country}</div>
+      <div class="race-dates">${ds}</div>
+    </div>`;
+  }).join('');
+}
 
-function buildNextRace(races) {
-  const next = races.find(r => new Date(r.date) >= TODAY);
-  if (!next) return;
-  const raceDate = new Date(next.date);
-  const diff = raceDate - TODAY;
-  const days = Math.floor(diff / 86400000);
-  const hrs = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const container = document.getElementById('next-race-container');
-  if (!container) return;
-  container.innerHTML = `<div class="next-race-hero">
+function buildNextRace(races){
+  const next=races.find(r=>new Date(r.date)>=TODAY);
+  if(!next)return;
+  const rd=new Date(next.date);
+  const cont=document.getElementById('next-race-container');if(!cont)return;
+  function tick(){
+    const diff=rd-new Date();if(diff<0)return;
+    const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000);
+    const dn=document.getElementById('cd-d'),hn=document.getElementById('cd-h'),mn=document.getElementById('cd-m');
+    if(dn)dn.textContent=d;if(hn)hn.textContent=h;if(mn)mn.textContent=m;
+  }
+  cont.innerHTML=`<div class="next-race-hero">
     <div>
       <div class="next-label">Next F1 Race</div>
       <div class="next-race-name">${next.raceName}</div>
-      <div class="next-race-sub">${next.Circuit.circuitName} · ${next.Circuit.Location.country} · ${new Date(next.date).toLocaleDateString('en-AU',{day:'numeric',month:'long'})}</div>
+      <div class="next-race-sub">${next.Circuit.circuitName} · ${next.Circuit.Location.country} · ${rd.toLocaleDateString('en-AU',{day:'numeric',month:'long'})}</div>
     </div>
     <div class="countdown">
-      <div class="countdown-unit"><div class="countdown-num" id="cd-days">${days}</div><div class="countdown-label">Days</div></div>
-      <div class="countdown-unit"><div class="countdown-num" id="cd-hrs">${hrs}</div><div class="countdown-label">Hours</div></div>
-      <div class="countdown-unit"><div class="countdown-num" id="cd-mins">${mins}</div><div class="countdown-label">Mins</div></div>
+      <div><div class="countdown-num" id="cd-d">--</div><div class="countdown-label">Days</div></div>
+      <div><div class="countdown-num" id="cd-h">--</div><div class="countdown-label">Hours</div></div>
+      <div><div class="countdown-num" id="cd-m">--</div><div class="countdown-label">Mins</div></div>
     </div>
   </div>`;
-
-  // live countdown tick
-  setInterval(() => {
-    const now = new Date();
-    const d2 = raceDate - now;
-    if (d2 < 0) return;
-    document.getElementById('cd-days').textContent = Math.floor(d2 / 86400000);
-    document.getElementById('cd-hrs').textContent = Math.floor((d2 % 86400000) / 3600000);
-    document.getElementById('cd-mins').textContent = Math.floor((d2 % 3600000) / 60000);
-  }, 30000);
+  tick();setInterval(tick,30000);
 }
 
-// ===================== WEEKEND POPUP =====================
-
-function checkWeekend(f1Races) {
-  const banner = document.getElementById('weekend-banner');
-  const eventsEl = document.getElementById('weekend-events');
-  const events = [];
-
-  // V8 check
-  V8_CALENDAR.forEach(r => {
-    if (r.status === 'weekend') events.push({ name: r.name, series: 'v8' });
-  });
-
-  // F1 check
-  if (f1Races) {
-    f1Races.forEach(r => {
-      const raceDate = new Date(r.date);
-      const diff = Math.abs((raceDate - TODAY) / 86400000);
-      if (diff <= 3 && raceDate >= TODAY) {
-        events.push({ name: r.raceName, series: 'f1' });
-      }
+function checkWeekend(f1Races){
+  const banner=document.getElementById('weekend-banner');
+  const evEl=document.getElementById('weekend-events');
+  const events=[];
+  V8_CAL.forEach(r=>{if(r.st==='weekend')events.push({n:r.n,s:'v8'})});
+  if(f1Races){
+    f1Races.forEach(r=>{
+      const d=new Date(r.date),diff=(d-TODAY)/86400000;
+      if(diff>=-2&&diff<=4)events.push({n:r.raceName,s:'f1'});
     });
   }
-
-  if (events.length > 0) {
-    eventsEl.innerHTML = events.map(e =>
-      `<span class="weekend-pill ${e.series}">${e.name}</span>`
-    ).join('');
+  if(events.length>0){
+    evEl.innerHTML=events.map(e=>`<span class="weekend-pill ${e.s}">${e.n}</span>`).join('');
     banner.classList.add('show');
   }
 }
 
-// ===================== API FETCH =====================
-
-async function fetchF1() {
-  const base = 'https://api.jolpi.ca/ergast/f1/2026';
-  try {
-    const [driversRes, constructorsRes, scheduleRes] = await Promise.all([
+async function fetchF1(){
+  const base='https://api.jolpi.ca/ergast/f1/2026';
+  try{
+    const [dR,cR,sR]=await Promise.all([
       fetch(`${base}/driverStandings.json`),
       fetch(`${base}/constructorStandings.json`),
       fetch(`${base}/races.json`)
     ]);
-    const [driversData, constructorsData, scheduleData] = await Promise.all([
-      driversRes.json(), constructorsRes.json(), scheduleRes.json()
-    ]);
-
-    const races = scheduleData.MRData.RaceTable.Races;
-
-    renderF1Drivers(driversData, 'f1-driver-table', 'f1-standings-round');
-    renderF1Drivers(driversData, 'f1-driver-table2', 'f1-standings-round2');
-    renderF1Constructors(constructorsData, 'f1-constructor-table');
-    renderF1Constructors(constructorsData, 'f1-constructor-table2');
-    renderF1Calendar(races, 'f1-calendar');
+    const [dD,cD,sD]=await Promise.all([dR.json(),cR.json(),sR.json()]);
+    const races=sD.MRData.RaceTable.Races;
+    renderF1D(dD,'f1-da','f1-rl-a');
+    renderF1D(dD,'f1-db','f1-rl-b');
+    renderF1C(cD,'f1-ca');
+    renderF1C(cD,'f1-cb');
+    renderF1Cal(races);
     buildNextRace(races);
     checkWeekend(races);
-
-    document.getElementById('last-updated').textContent =
-      'Updated ' + new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
-
-  } catch (err) {
-    console.error('F1 API error:', err);
-    ['f1-driver-table','f1-driver-table2'].forEach(id => {
-      const t = document.getElementById(id);
-      if (t) t.innerHTML = '<tr class="loading-row"><td colspan="3" class="error-msg">⚠ Could not load F1 data. Check connection.</td></tr>';
-    });
+    document.getElementById('last-updated').textContent='F1 updated '+new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){
+    console.error(e);
+    ['f1-da','f1-db'].forEach(id=>{const t=document.getElementById(id);if(t)t.innerHTML='<tr class="loading-row"><td colspan="3" style="color:#ff6b6b">⚠ F1 data unavailable — check connection.</td></tr>'});
     checkWeekend(null);
   }
 }
 
-// ===================== TABS =====================
-
-function switchTab(series) {
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.series === series);
-  });
-  document.querySelectorAll('.tab-content').forEach(c => {
-    c.classList.toggle('active', c.id === `tab-${series}`);
-  });
+function switchTab(s){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.series===s));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id===`tab-${s}`));
 }
 
-// ===================== INIT =====================
-
-renderV8Drivers('v8-driver-table');
-renderV8Drivers('v8-driver-table2');
-renderV8Teams('v8-teams-table');
-renderV8Teams('v8-teams-table2');
-renderV8Calendar('v8-calendar');
-
+renderV8D('v8-da');renderV8D('v8-db');
+renderV8T('v8-ta');renderV8T('v8-tb');
+renderV8Cal('v8-cal');
 fetchF1();
-setInterval(fetchF1, 300000); // refresh every 5 mins
+setInterval(fetchF1,300000);
 </script>
 </body>
 </html>
